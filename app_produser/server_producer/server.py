@@ -12,7 +12,6 @@ print("is connected")
 @app.get("/")
 def get_data():
     try:
-
         interest ,not_interest = manager.manage_data_to_the_server()
         return {"interest":interest,"not_interest":not_interest }
     except Exception as e:

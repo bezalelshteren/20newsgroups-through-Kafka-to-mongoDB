@@ -1,10 +1,10 @@
-from kafka import KafkaConsumer
+from kafka import *
 import json
 
 def get_consumer_events(topic):
     consumer = KafkaConsumer(
         topic,
-        group_id='my-group',
+        group_id='interesting',
         value_deserializer=lambda m: json.loads(m.decode('utf-8')),
         bootstrap_servers=['localhost:9092'],
         consumer_timeout_ms=10000

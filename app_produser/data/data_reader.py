@@ -22,7 +22,4 @@ not_interesting_cats=['rec.sport.hockey',
  'talk.politics.misc',
  'talk.religion.misc']
 
-newsgroups_interesting=fetch_20newsgroups(subset='all',categories=interesting_cats)
-newsgroups_not_interesting=fetch_20newsgroups(subset='all',categories=not_interesting_cats)
-print(type(newsgroups_interesting.data))
 

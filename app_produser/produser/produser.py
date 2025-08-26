@@ -1,0 +1,34 @@
+from kafka import KafkaProducer
+import json
+
+
+# Producer config
+class Producer:
+
+    def __init__(self):
+        self.producer = KafkaProducer(
+            bootstrap_servers=['localhost:9092'],
+            value_serializer=lambda x: json.dumps(x).encode('utf-8')
+        )
+        print(self.producer.config)
+
+# producer send message
+    def publish_message(self, topic, message):
+        self.producer.send(topic, value=message)
+        self.producer.flush()
+
+
+
+"""
+      שולח הודעה ל-Kafka
+
+      פרמטרים:
+      producer: אובייקט KafkaProducer
+      topic (str): שם הטופיק
+      key (bytes): המפתח של ההודעה
+      value (dict): תוכן ההודעה
+
+      מחזיר:
+      None
+"""
+
